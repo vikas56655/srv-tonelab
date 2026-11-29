@@ -2,6 +2,15 @@
 
 An **unofficial** open-source research and music-technology platform inspired by Stevie Ray Vaughan. Built with Next.js, FastAPI, Python, and Web Audio.
 
+## Live website
+
+**Website:** [https://srv-tonelab.vercel.app](https://srv-tonelab.vercel.app)  
+**Source code:** [https://github.com/vikas56655/srv-tonelab](https://github.com/vikas56655/srv-tonelab)
+
+The production frontend is hosted on Vercel under the `srv-tonelab` project; the audio-analysis API is a separate Vercel service. The correct v0.4 frontend was restored through a direct deployment on November 29, 2026.
+
+**Deployment configuration note:** The frontend Vercel project has also received automatic Git deployments from the unrelated `warehouseops-ai` repository. That Git connection must be corrected to point to `vikas56655/srv-tonelab` to prevent future overwrites. Until it is fixed, a successful Vercel deployment does not guarantee that the public URL continues showing the SRV ToneLab code.
+
 ## Current product (v0.4) and evaluation tooling
 
 - **Audio Laboratory**: Analyze a short PCM WAV, or an original generated demo. Visualizes amplitude envelope, FFT frequency spectrum, RMS, spectral centroid, rolloff and approximate monophonic pitch.
@@ -15,7 +24,7 @@ An **unofficial** open-source research and music-technology platform inspired by
 
 - **v0.4 offline validation tooling:** Label manifest schema and local offline evaluator for precision, recall and event-level F1. [Real guitar validation protocol](docs/REAL_GUITAR_VALIDATION.md). No labeled real-guitar results have been collected or claimed.
 
-**Research status:** Validated bend/vibrato classifiers, advanced neural models, source-backed music history, audio embeddings, and recommendations are roadmap items, *not* shipped in v0.1.
+**Research status:** Validated bend/vibrato classifiers, advanced neural models, source-backed music history, audio embeddings, and recommendations are roadmap items, *not* validated features of v0.4.
 
 ## Run locally
 
@@ -45,7 +54,7 @@ The browser talks to Next.js same-origin `/api/*` routes; the Next.js server pro
 
 ## Deployment
 
-The live v0.4 proof of concept uses two Vercel Hobby deployments: a Next.js frontend and a Python FastAPI backend. It was deployed directly using Vercel tools; **automatic GitHub-based deployment is not yet connected**.
+The live v0.4 proof of concept uses two Vercel Hobby deployments: a Next.js frontend and a Python FastAPI backend. It was deployed directly using Vercel tools; **the automatic GitHub source connection needs correcting**, as explained above.
 
 The [render.yaml](render.yaml) Blueprint also declares two **free-plan** Render web services in Frankfurt, but applying the Blueprint was blocked by Render account billing verification:
 - `srv-tonelab-api`: Python FastAPI backend
