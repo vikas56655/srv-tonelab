@@ -28,6 +28,13 @@
 - [Human annotation protocol](REAL_GUITAR_VALIDATION.md).
 - **Not complete:** real labeled audio dataset, verified metrics, inter-rater agreement and held-out player/session evaluation.
 
+## Reliability hardening — November 30, 2026
+- Added annotation matching/serialization contract tests to frontend CI; production web builds run these tests before compiling.
+- Improved WAV replacement handling, rejected annotation manifests naming a different recording, and fixed the proxy's 12 MB error message.
+- Confirmed the live frontend project has an `API_ORIGIN` environment variable; its full runtime behavior is still unverified.
+- **Outstanding blocker:** the Vercel Git connection must be changed from `warehouseops-ai` to `srv-tonelab` in the project dashboard. The deployment-policy API safeguard requires a paid Vercel plan and was not applied.
+- Browser smoke test, API integration test, and independently labeled real-guitar evaluation remain open. See [deployment and QA guide](DEPLOYMENT_AND_QA.md).
+
 ## Upcoming research
 - v0.4 completion: Gather licensed labeled guitar data and establish held-out real-world metrics; improve temporal smoothing and uncertainty calibration.
 - v0.5: Source-verified MusicBrainz discography and metadata caching, plus documented influences.
