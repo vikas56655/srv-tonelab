@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start -p 10000",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:annotation": "node --test scripts/annotation.test.mjs"
   },
   "dependencies": {
     "next": "15.5.29",
