@@ -69,5 +69,5 @@ Choose human labels without seeing predictions, record rights and annotation qua
 - Zoom and drag operate on an overview waveform, not on a sample-accurate DAW waveform.
 - No automated evaluation on commercial or SRV recordings is included.
 - The interface does not distinguish a bend from a slide in model outputs.
-- Importing labels assumes they belong to the open WAV; users must verify provenance.
+- JSON manifest imports verify the original WAV filename matches the active recording. Users still need to verify that matching names refer to the same actual audio (no audio hash validation).
 - Annotation data should be exported rather than relying on browser persistence.
