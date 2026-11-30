@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run test:annotation && next build",
     "start": "next start -p 10000",
     "typecheck": "tsc --noEmit",
     "test:annotation": "node --test scripts/annotation.test.mjs"
