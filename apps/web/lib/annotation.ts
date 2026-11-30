@@ -54,13 +54,18 @@ export function evaluateAnnotations(annotations:Annotation[],predictions:Predict
  const overallCounts=CLASSES.reduce((c,k)=>({tp:c.tp+byClass[k].tp,fp:c.fp+byClass[k].fp,fn:c.fn+byClass[k].fn}),{tp:0,fp:0,fn:0});
  return {overall:scores(overallCounts),byClass,matchedPredictionIndices:[...usedP],matchedAnnotationIds:[...usedA].map(i=>normalized[i].id)};
 }
-export function importedAnnotations(payload:unknown,duration:number):Annotation[]{
+export function importedAnnotations(payload:unknown,duration:number,expectedFilename?:string):Annotation[]{
  if(!payload||typeof payload!=='object')throw Error('Expected JSON annotations or a validation manifest.');
  const p=payload as {labels?:unknown;annotations?:unknown;recordings?:unknown};
  let raw:unknown=p.annotations||p.labels;
  if(Array.isArray(p.recordings)){
   if(p.recordings.length!==1)throw Error('Import a manifest containing exactly one recording.');
-  raw=(p.recordings[0] as {labels?:unknown})?.labels;
+  const item=p.recordings[0] as {labels?:unknown;audio_path?:unknown};
+  if(expectedFilename&&typeof item?.audio_path==='string'){
+   const basename=item.audio_path.replace(/\\/g,'/').split('/').pop();
+   if(basename!==expectedFilename)throw Error('These annotations refer to a different WAV ('+basename+'). Load the matching recording first.');
+  }
+  raw=item?.labels;
  }
  if(!Array.isArray(raw))throw Error('No annotations array found.');
  if(raw.length>500)throw Error('Limit imports to 500 annotations.');
