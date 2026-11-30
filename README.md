@@ -30,7 +30,7 @@ The production frontend is hosted on Vercel under the `srv-tonelab` project; the
 
 - **Current source of truth:** this repository, not `warehouseops-ai`.
 - **Fixed in source:** cross-recording annotation imports are rejected, audio playback is paused when replacing the WAV, and the upload-limit error now reports 12 MB correctly.
-- **Automated checks:** a Node.js/TypeScript annotation evaluation test suite runs during frontend CI and as a production build prerequisite; Python API tests and the synthetic benchmark are also configured in GitHub Actions.
+- **Automated checks:** six Node.js/TypeScript annotation contract tests passed in the 2026-11-30 Vercel build. That deployment also compiled successfully and passed TypeScript validation. Python API tests and the synthetic benchmark are configured in GitHub Actions; a successful current Python test run has not been independently confirmed.
 - **Still pending:** owner must reconnect the Vercel frontend project to the correct GitHub repository; interactive browser testing and independently labeled real-guitar validation are not yet completed. See [deployment and QA guide](docs/DEPLOYMENT_AND_QA.md).
 
 ## Run locally
