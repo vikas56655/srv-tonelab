@@ -67,7 +67,7 @@ Perform these checks in a real browser after the Git link is corrected and the d
 7. Run model comparison: verify response and handling of missing predictions or unreachable API. Undefined metrics must display `—`, not fabricated accuracy.
 8. Check small-screen layout, keyboard focus, and errors without a crash.
 
-**Status on 2026-11-30:** build and deployment status were previously verified, but a full interactive browser test and live backend round trip could not be completed with the available access. The smoke-test checklist is therefore **pending**.
+**Status on 2026-11-30:** the reliability patch was deployed to production as Vercel deployment `dpl_Cbt65hh8uBEi6k9HPxSxTAgU6rej`, reported **READY** with alias `srv-tonelab.vercel.app`. Its build logs show all **six annotation contract tests passed**, successful Next.js compilation, TypeScript checking, and completion of the production build. However, a full interactive browser test and live frontend-to-backend audio-analysis round trip could not be independently completed with the available access. Those smoke checks and the Git connection repair remain **pending**.
 
 ## Data ownership and safety
 
