@@ -55,7 +55,7 @@ export function AnnotationStudio(){
  const annotationId=()=>('label-'+Date.now()+'-'+Math.random().toString(36).slice(2,8));
 
  async function loadRecording(input:File){
-  setMessage('');setPlaying(false);
+  setMessage('');setPlaying(false);audio.current?.pause();
   if(!/\.wav$/i.test(input.name)){setMessage('Please choose a WAV recording.');return;}
   if(input.size>35*1024*1024){setMessage('Source WAV limit is 35 MB.');return;}
   const Context=window.AudioContext;
@@ -161,7 +161,7 @@ export function AnnotationStudio(){
   if(!file){setMessage('First load the WAV recording that these labels belong to.');return;}
   try{
    const parsed:unknown=JSON.parse(await chosen.text());
-   const incoming=importedAnnotations(parsed,duration);
+   const incoming=importedAnnotations(parsed,duration,file.name);
    if(annotations.length&&!window.confirm('Replace current annotations with imported annotations?'))return;
    setAnnotations(incoming);setSelected(null);setSelection(null);setMessage('Imported '+incoming.length+' annotation(s). Check that the labels match your WAV.');
   }catch(e){setMessage(e instanceof Error?e.message:'Could not import annotation JSON.');}
