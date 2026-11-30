@@ -7,9 +7,9 @@ An **unofficial** open-source research and music-technology platform inspired by
 **Website:** [https://srv-tonelab.vercel.app](https://srv-tonelab.vercel.app)  
 **Source code:** [https://github.com/vikas56655/srv-tonelab](https://github.com/vikas56655/srv-tonelab)
 
-The production frontend is hosted on Vercel under the `srv-tonelab` project; the audio-analysis API is a separate Vercel service. The correct v0.4 frontend was restored through a direct deployment on November 29, 2026.
+The production frontend is hosted on Vercel under the `srv-tonelab` project; the audio-analysis API is a separate Vercel service. The correct v0.4 frontend was restored through a direct deployment on November 29, 2026. A reliability patch was prepared on November 30, 2026.
 
-**Deployment configuration note:** The frontend Vercel project has also received automatic Git deployments from the unrelated `warehouseops-ai` repository. That Git connection must be corrected to point to `vikas56655/srv-tonelab` to prevent future overwrites. Until it is fixed, a successful Vercel deployment does not guarantee that the public URL continues showing the SRV ToneLab code.
+**Deployment configuration note:** The frontend Vercel project has also received automatic Git deployments from the unrelated `warehouseops-ai` repository. That Git connection must be corrected to point to `vikas56655/srv-tonelab` to prevent future overwrites. See [free-plan recovery and verification steps](docs/DEPLOYMENT_AND_QA.md). Until it is fixed, a successful Vercel deployment does not guarantee that the public URL continues showing the SRV ToneLab code.
 
 ## Current product (v0.4) and evaluation tooling
 
@@ -25,6 +25,13 @@ The production frontend is hosted on Vercel under the `srv-tonelab` project; the
 - **v0.4 offline validation tooling:** Label manifest schema and local offline evaluator for precision, recall and event-level F1. [Real guitar validation protocol](docs/REAL_GUITAR_VALIDATION.md). No labeled real-guitar results have been collected or claimed.
 
 **Research status:** Validated bend/vibrato classifiers, advanced neural models, source-backed music history, audio embeddings, and recommendations are roadmap items, *not* validated features of v0.4.
+
+## Reliability and deployment status
+
+- **Current source of truth:** this repository, not `warehouseops-ai`.
+- **Fixed in source:** cross-recording annotation imports are rejected, audio playback is paused when replacing the WAV, and the upload-limit error now reports 12 MB correctly.
+- **Automated checks:** a Node.js/TypeScript annotation evaluation test suite runs during frontend CI and as a production build prerequisite; Python API tests and the synthetic benchmark are also configured in GitHub Actions.
+- **Still pending:** owner must reconnect the Vercel frontend project to the correct GitHub repository; interactive browser testing and independently labeled real-guitar validation are not yet completed. See [deployment and QA guide](docs/DEPLOYMENT_AND_QA.md).
 
 ## Run locally
 
@@ -72,6 +79,7 @@ pytest -q
 cd ../../apps/web
 npm install
 npm run typecheck
+npm run test:annotation
 npm run build
 ```
 
