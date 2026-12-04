@@ -2,3 +2,6 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 numpy>=1.26,<3
 python-multipart>=0.0.20,<1
+# FastAPI >=0.165 crashes with opentelemetry-api 1.46 (get_logger signature change).
+# Remove this pin once a compatible FastAPI release is out.
+opentelemetry-api<1.46
