@@ -30,7 +30,7 @@ The production frontend is hosted on Vercel under the `srv-tonelab` project; the
 
 - **Current source of truth:** this repository, not `warehouseops-ai`.
 - **Fixed in source:** cross-recording annotation imports are rejected, audio playback is paused when replacing the WAV, and the upload-limit error now reports 12 MB correctly.
-- **Automated checks:** six Node.js/TypeScript annotation contract tests passed in the 2026-11-30 Vercel build. That deployment also compiled successfully and passed TypeScript validation. Python API tests and the synthetic benchmark are configured in GitHub Actions; a successful current Python test run has not been independently confirmed.
+- **Automated checks:** six Node.js/TypeScript annotation contract tests passed in the 2026-11-30 Vercel build. That deployment also compiled successfully and passed TypeScript validation. On 2026-12-04 all 18 Python API tests passed on a clean install, the synthetic pitch benchmark ran successfully, and the GitHub Actions run for both the API and web jobs passed. This required pinning `opentelemetry-api<1.46` in `services/api/requirements.txt`, because newer FastAPI releases crash with opentelemetry-api 1.46.
 - **Still pending:** owner must reconnect the Vercel frontend project to the correct GitHub repository; interactive browser testing and independently labeled real-guitar validation are not yet completed. See [deployment and QA guide](docs/DEPLOYMENT_AND_QA.md).
 
 ## Run locally
